@@ -1,12 +1,12 @@
 package gentjanahani.u2w5d1.entities;
 
-public class PizzaSalami extends Pizzas{
+public class PizzaSalami extends ElementiMenu {
 
 
 
-    public PizzaSalami(String name,  int calories, double price){
+    public PizzaSalami(){
 
-        super(name, calories, price);
+        super("salami",1160 , 5.99);
 
 
     }

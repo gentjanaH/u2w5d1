@@ -8,13 +8,22 @@ import lombok.ToString;
 @Getter
 @Setter
 @ToString
-@AllArgsConstructor
-public class Toppings  {
+
+public class Toppings extends ElementiMenu  {
     private String name;
     private int calories;
     private double price;
 
+    public Toppings(String name, int calories, double price) {
+        super(name, calories, price);
+    }
+
+    public void printInfo(){
+        System.out.println(getName() + " - " +
+                getCalories() +" kcal - € " +
+                getPrice());
+    };
+};
 
 
 
-}

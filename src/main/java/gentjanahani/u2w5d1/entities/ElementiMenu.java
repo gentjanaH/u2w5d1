@@ -9,11 +9,11 @@ import lombok.ToString;
 @Setter
 @ToString
 @AllArgsConstructor
-public abstract class Pizzas {
+public abstract class ElementiMenu {
     private String name;
     private int calories;
     private double price;
 
     public abstract void printInfo();
-    };
+    }
 
