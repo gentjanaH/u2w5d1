@@ -10,9 +10,7 @@ import lombok.ToString;
 @ToString
 
 public class Toppings extends ElementiMenu  {
-    private String name;
-    private int calories;
-    private double price;
+
 
     public Toppings(String name, int calories, double price) {
         super(name, calories, price);
