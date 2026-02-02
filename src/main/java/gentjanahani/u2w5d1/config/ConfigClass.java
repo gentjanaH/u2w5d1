@@ -4,6 +4,7 @@ import gentjanahani.u2w5d1.entities.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Configuration
@@ -11,21 +12,37 @@ public class ConfigClass {
 
     //PIZZE
     @Bean
-    public ElementiMenu pizzaMargherita(){
-        return new PizzaMargherita();
+    public Pizza margherita(){
+       ArrayList<Toppings> toppings=new ArrayList<>();
+
+        return new Pizza("pizza Margherita", toppings, 1104, 4.99);
     }
 
     @Bean
-    public ElementiMenu pizzaSalami(){
-        return new PizzaSalami();
+    public Pizza hawaiian(){
+        ArrayList<Toppings> toppings=new ArrayList<>();
+        toppings.add(ham());
+        toppings.add(pineapple());
+
+        return new Pizza("pizza Hawaiian", toppings, 1024, 6.49);
     }
 
     @Bean
-    public ElementiMenu pizzaHawaiian(){
-        return new PizzaHawai();
+    public Pizza salamiPizza(){
+        ArrayList<Toppings> toppings=new ArrayList<>();
+        toppings.add(salami());
+
+
+        return new Pizza("pizza Salami", toppings, 1160, 5.99);
     }
+
 
     //TOPPINGS
+    @Bean
+    public Toppings tomato(){
+        return new Toppings("Tomato", 92, 0.69);
+    }
+
     @Bean
     public Toppings cheese(){
         return new Toppings("Cheese", 92, 0.69);
@@ -71,7 +88,7 @@ public class ConfigClass {
     @Bean
     public Menu menu(){
         return new Menu(
-                List.of(pizzaMargherita(), pizzaHawaiian(), pizzaSalami()),
+                List.of(margherita(), hawaiian(), salamiPizza()),
                 List.of(cheese(), ham(), onions(), pineapple(), salami()),
                 List.of(lemonade(),water(),wine())
         );
